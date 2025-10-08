@@ -7,6 +7,12 @@ public class GameManager : MonoBehaviour
     public int lives = 3;
     public GameObject ballPrefab;
     public Transform ballStart;
+    public GameObject gameOverPanel;
+
+    private void Start()
+    {
+        gameOverPanel.SetActive(false);
+    }
 
     public void EndBall ()
     {
@@ -14,6 +20,7 @@ public class GameManager : MonoBehaviour
         if (lives == 0 )
         {
             //show the game over
+            gameOverPanel.SetActive(true);
         }
         else
         {
