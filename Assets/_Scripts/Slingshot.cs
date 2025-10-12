@@ -8,7 +8,12 @@ public class Slingshot : MonoBehaviour
     public int points = 150;
 
     private AudioSource audioSrc;
-    private void OnCollisionEnter(Collision collision)
+
+    private void Awake()
+    {
+        audioSrc = GetComponentInChildren<AudioSource>();
+    }
+        private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.CompareTag("PlayerBall"))
         {

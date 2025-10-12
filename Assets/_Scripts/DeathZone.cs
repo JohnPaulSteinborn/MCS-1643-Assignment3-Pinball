@@ -5,7 +5,12 @@ using UnityEngine;
 public class DeathZone : MonoBehaviour
 {
     private GameManager manager;
+    private AudioSource audioSrc;
 
+    private void Awake()
+    {
+        audioSrc = GetComponentInChildren<AudioSource>();
+    }
     private void Start()
     {
 
@@ -20,6 +25,7 @@ public class DeathZone : MonoBehaviour
             Destroy(other.gameObject);
 
             //tell the game manager that the ball was destroyed
+            audioSrc.Play();
             manager.EndBall();
         }
     }

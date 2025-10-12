@@ -10,6 +10,11 @@ public class Launcher : MonoBehaviour
     private float secondsHeld = 0;
     private Rigidbody rb;
 
+    private AudioSource audioSrc;
+    private void Awake()
+    {
+        audioSrc = GetComponentInChildren<AudioSource>();
+    }
     // Update is called once per frame
     void Update()
     {
@@ -44,6 +49,7 @@ public class Launcher : MonoBehaviour
 
     private void OnCollisionExit(Collision collision)
     {
+        audioSrc.Play();
         rb = null;
     }
 }
